@@ -1,0 +1,7 @@
+Ok listen i have to make an entire full stack app named SANATAN OTT. It is basically an ott platform like amazon prime , hotstar but with only hindu sanatan content like spiritual videos , ramayan , Mahabharat , bhagwad gita and it also has Astro , gurukul and yatra options (will be explained later). Now i have the app mockup ready i think it is made by figma (which i don't know how to use). I need to develop the frontend based on that given design. 
+
+The frontend will be for 4 platforms - web , android , ios and TV. We will be starting with web first. I need to create a frontend setup based on the given design and since i know react , i will be using that. You give me the code and guide me with clear instructions. 
+
+For the backend , it will be in python. I need to 5 dashboards/profiles or whatever is it called use cases for users - Superadmin (i don't know what is it) , admin , accounts (no idea) , viewer and entertainment uploader. The backend will be created later and then will be joined to frontend using i don't know what API. 
+
+Now you tell me whatever am i thinking is it feasible. Should i make it in react ? what all things am i missing ? How to start it ? And I am also sharing the app mockup with you.  
