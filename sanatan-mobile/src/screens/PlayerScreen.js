@@ -28,19 +28,22 @@ export default function PlayerScreen({ colors, lang, video, onBack, onPlay }) {
       >
         <TouchableOpacity
           onPress={onBack}
+          hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
           style={{
             position: 'absolute',
-            top: 16,
+            top: 28,
             left: 16,
-            width: 38,
-            height: 38,
-            borderRadius: 19,
-            backgroundColor: 'rgba(15,13,24,0.6)',
+            width: 42,
+            height: 42,
+            borderRadius: 21,
+            backgroundColor: 'rgba(15,13,24,0.75)',
             alignItems: 'center',
             justifyContent: 'center',
+            zIndex: 10,
+            elevation: 10,
           }}
         >
-          <Ionicons name="chevron-back" size={20} color="#F6F1E7" />
+          <Ionicons name="chevron-back" size={22} color="#F6F1E7" />
         </TouchableOpacity>
 
         <View style={{ position: 'absolute', top: 16, right: 16 }}>

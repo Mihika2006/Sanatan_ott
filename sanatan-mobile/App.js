@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
-  SafeAreaView,
   View,
   Text,
   TouchableOpacity,
@@ -8,7 +7,9 @@ import {
   StyleSheet,
   StatusBar,
   Alert,
+  BackHandler,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { DARK_THEME, LIGHT_THEME } from './src/theme';
 import { INITIAL_PROFILES } from './src/data/mockData';
@@ -20,9 +21,18 @@ import YatraScreen from './src/screens/YatraScreen';
 import PlayerScreen from './src/screens/PlayerScreen';
 import MeScreen from './src/screens/MeScreen';
 import PlansScreen from './src/screens/PlansScreen';
+import PlayScreen from './src/screens/PlayScreen';
 
 export default function App() {
-  const [screen, setScreen] = useState('splash'); // splash | login | profiles | main | player | plans
+  return (
+    <SafeAreaProvider>
+      <MainApp />
+    </SafeAreaProvider>
+  );
+}
+
+function MainApp() {
+  const [screen, setScreen] = useState('splash'); // splash | login | profiles | main | player | play | plans
   const [activeTab, setActiveTab] = useState('watch'); // watch | astro | gurukul | yatra | me
   const [lang, setLang] = useState('hi');
   const [isDark, setIsDark] = useState(true);
@@ -30,6 +40,31 @@ export default function App() {
   const [profiles, setProfiles] = useState(INITIAL_PROFILES);
   const [activeProfile, setActiveProfile] = useState(INITIAL_PROFILES[0]);
   const [selectedVideo, setSelectedVideo] = useState(null);
+
+  useEffect(() => {
+    const onBackPress = () => {
+      if (screen === 'play') {
+        setScreen('player');
+        return true;
+      }
+      if (screen === 'player' || screen === 'plans') {
+        setScreen('main');
+        return true;
+      }
+      if (screen === 'profiles') {
+        setScreen('login');
+        return true;
+      }
+      if (screen === 'login') {
+        setScreen('splash');
+        return true;
+      }
+      return false;
+    };
+
+    const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    return () => subscription.remove();
+  }, [screen]);
 
   const colors = isDark ? DARK_THEME : LIGHT_THEME;
   const s = makeStyles(colors);
@@ -229,9 +264,20 @@ export default function App() {
           lang={lang}
           video={selectedVideo}
           onBack={() => setScreen('main')}
-          onPlay={() => Alert.alert(lang === 'hi' ? 'प्लेबैक' : 'Playback', 'Starting full-screen landscape player...')}
+          onPlay={() => setScreen('play')}
         />
       </SafeAreaView>
+    );
+  }
+
+  if (screen === 'play') {
+    return (
+      <PlayScreen
+        colors={colors}
+        lang={lang}
+        video={selectedVideo}
+        onBack={() => setScreen('player')}
+      />
     );
   }
 
