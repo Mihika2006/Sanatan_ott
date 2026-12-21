@@ -14,6 +14,7 @@ import Gurukul from './pages/Gurukul';
 import Yatra from './pages/Yatra';
 import Me from './pages/Me';
 import Plans from './pages/Plans';
+import TvView from './pages/TvView';
 
 export default function App() {
   const [theme, setTheme] = useState('dark');
@@ -42,6 +43,19 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/tv"
+          element={
+          <TvView
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            activeProfile={activeProfile}
+            setActiveProfile={setActiveProfile}
+          />
+          }
+        />
         <Route
           path="/"
           element={<Splash theme={theme} toggleTheme={toggleTheme} lang={lang} setLang={setLang} />}
