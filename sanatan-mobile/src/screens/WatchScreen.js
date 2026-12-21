@@ -1,7 +1,7 @@
-import { ScrollView, View, Text, TouchableOpacity, Alert } from 'react-native';
+import { ScrollView, View, Text, TouchableOpacity } from 'react-native';
 import { HERO_BANNERS, CONTINUE_WATCHING, LIVE_AARTIS } from '../data/mockData';
 
-export default function WatchScreen({ colors, lang, activeProfile }) {
+export default function WatchScreen({ colors, lang, activeProfile, onOpenVideo }) {
   const ageGroup = activeProfile?.ageGroup || '18+';
   const isSenior = ageGroup === '60+';
   const isKids = ageGroup === '0-12';
@@ -29,7 +29,7 @@ export default function WatchScreen({ colors, lang, activeProfile }) {
 
         <TouchableOpacity
           style={{ height: 46, borderRadius: 12, backgroundColor: colors.saffron, alignItems: 'center', justifyContent: 'center' }}
-          onPress={() => Alert.alert(hero.title[lang], lang === 'hi' ? 'वीडियो प्रारंभ हो रहा है...' : 'Starting playback...')}
+          onPress={() => onOpenVideo({ title: hero.title, bgColor: hero.bgColor, progress: 0.38 })}
         >
           <Text style={{ color: '#0F0D18', fontSize: 15, fontWeight: '800' }}>
             {lang === 'hi' ? 'अभी देखें' : 'Watch now'}
@@ -46,7 +46,11 @@ export default function WatchScreen({ colors, lang, activeProfile }) {
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12 }}>
         {filteredVideos.map((item) => (
-          <View key={item.id} style={{ width: 164, gap: 8 }}>
+          <TouchableOpacity
+            key={item.id}
+            onPress={() => onOpenVideo(item)}
+            style={{ width: 164, gap: 8 }}
+          >
             <View style={{ height: 96, borderRadius: 12, backgroundColor: item.bgColor, padding: 12, justifyContent: 'flex-end' }}>
               <Text style={{ color: '#F6F1E7', fontSize: isSenior ? 18 : 16, fontWeight: '700' }}>{item.title[lang]}</Text>
             </View>
@@ -54,7 +58,7 @@ export default function WatchScreen({ colors, lang, activeProfile }) {
               <View style={{ width: `${item.progress * 100}%`, height: 3, backgroundColor: colors.saffron, borderRadius: 2 }} />
             </View>
             <Text style={{ color: colors.textSecondary, fontSize: isSenior ? 13 : 12 }}>{item.subtitle[lang]}</Text>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
 
@@ -66,8 +70,9 @@ export default function WatchScreen({ colors, lang, activeProfile }) {
           </Text>
           <View style={{ flexDirection: 'row', gap: 10 }}>
             {LIVE_AARTIS.map((a) => (
-              <View
+              <TouchableOpacity
                 key={a.id}
+                onPress={() => onOpenVideo({ title: a.title, bgColor: '#5B1F1A', progress: 0.5 })}
                 style={{
                   flex: 1,
                   backgroundColor: colors.bgCard,
@@ -85,7 +90,7 @@ export default function WatchScreen({ colors, lang, activeProfile }) {
                   <Text style={{ color: colors.textPrimary, fontWeight: '700', fontSize: isSenior ? 16 : 14 }}>{a.title[lang]}</Text>
                   <Text style={{ color: colors.textSecondary, fontSize: 11 }}>{a.loc[lang]} · {a.viewers}</Text>
                 </View>
-              </View>
+              </TouchableOpacity>
             ))}
           </View>
         </>
