@@ -1,13 +1,15 @@
 import { NavLink, Link } from 'react-router-dom';
-import { Tv, SunMedium, BookOpen, Landmark, User } from 'lucide-react';
+import { Tv, SunMedium, BookOpen, Landmark, User, CreditCard } from 'lucide-react';
 import SanatanLogo from './SanatanLogo';
 import ThemeToggle from './ThemeToggle';
+
 
 const NAV_ITEMS = [
   { to: '/watch', label: { hi: 'देखें', en: 'Watch' }, icon: Tv },
   { to: '/astro', label: { hi: 'ज्योतिष', en: 'Astro' }, icon: SunMedium },
   { to: '/gurukul', label: { hi: 'गुरुकुल', en: 'Gurukul' }, icon: BookOpen },
   { to: '/yatra', label: { hi: 'यात्रा', en: 'Yatra' }, icon: Landmark },
+  { to: '/plans', label: { hi: 'प्लान', en: 'Plans' }, icon: CreditCard },
   { to: '/me', label: { hi: 'मेरा खाता', en: 'Me' }, icon: User },
 ];
 
