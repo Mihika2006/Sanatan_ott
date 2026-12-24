@@ -88,7 +88,18 @@ export default function App() {
         <Route path="/yatra" element={wrapInLayout(<Yatra lang={lang} activeProfile={activeProfile} />)} />
 
         {/* Phase 5 Placeholder */}
-        <Route path="/me" element={wrapInLayout(<h2>Account & Plans (Phase 5 Next)</h2>)} />
+        <Route
+          path="/me"
+          element={wrapInLayout(
+          <Me
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            activeProfile={activeProfile}
+          />
+          )}
+        />
 
         <Route
          path="/me"

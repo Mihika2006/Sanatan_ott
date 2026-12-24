@@ -5,3 +5,4 @@ The frontend will be for 4 platforms - web , android , ios and TV. We will be st
 For the backend , it will be in python. I need to 5 dashboards/profiles or whatever is it called use cases for users - Superadmin (i don't know what is it) , admin , accounts (no idea) , viewer and entertainment uploader. The backend will be created later and then will be joined to frontend using i don't know what API. 
 
 Now you tell me whatever am i thinking is it feasible. Should i make it in react ? what all things am i missing ? How to start it ? And I am also sharing the app mockup with you.  
+

@@ -45,6 +45,7 @@ export default function TvView({
   setActiveProfile,
 }) {
   const [activeNav, setActiveNav] = useState('watch');
+  const [playingVideo, setPlayingVideo] = useState(null);
   const [focusedIndex, setFocusedIndex] = useState(0);
   const [selectedRashiId, setSelectedRashiId] = useState('mesh');
   const [tvPhone, setTvPhone] = useState('');
@@ -75,7 +76,7 @@ export default function TvView({
           subtitle: `${a.location[currentLang]} · ${a.viewers} watching`,
           bg: '#5B1F1A',
           badge: 'LIVE',
-          to: '/play/sunderkand',
+          playable: true,
         }))
       : activeNav === 'yatra'
       ? YATRA_PACKAGES.map((y) => ({
@@ -84,7 +85,7 @@ export default function TvView({
           subtitle: y.subtitle[currentLang],
           bg: y.bgColor,
           badge: y.price,
-          to: null,
+          playable: false,
         }))
       : CONTINUE_WATCHING.map((v) => ({
           id: v.id,
@@ -92,7 +93,7 @@ export default function TvView({
           subtitle: v.subtitle[currentLang],
           bg: v.bgColor,
           badge: v.duration,
-          to: `/play/${v.id}`,
+          playable: true,
         }));
 
   // Simulate TV Remote D-Pad navigation with Keyboard Arrow Keys
@@ -113,6 +114,68 @@ export default function TvView({
     // Stay inside TV mode — switch straight to Watch tab!
     setActiveNav('watch');
   };
+
+  if (playingVideo) {
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          background: '#0A0812',
+          color: '#F6F1E7',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '32px 44px',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <button
+            type="button"
+            onClick={() => setPlayingVideo(null)}
+            style={{
+              height: '46px',
+              padding: '0 22px',
+              borderRadius: '12px',
+              border: '2px solid #F0761B',
+              background: '#1A1726',
+              color: '#F6F1E7',
+              fontSize: '15px',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            ← {currentLang === 'hi' ? 'टीवी पर वापस जाएं' : 'Back to TV'}
+          </button>
+          <span style={{ fontSize: '12px', fontWeight: 800, color: '#F0761B', letterSpacing: '0.12em' }}>
+            SMART TV PLAYER · 4K
+          </span>
+        </div>
+
+        <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '14px', alignItems: 'center' }}>
+          <div style={{ fontSize: '44px', fontWeight: 700 }}>{playingVideo.title}</div>
+          <div style={{ fontSize: '16px', color: '#A89E92' }}>{playingVideo.subtitle}</div>
+          <div
+            style={{
+              width: '86px',
+              height: '86px',
+              borderRadius: '43px',
+              background: '#F0761B',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: '12px',
+            }}
+          >
+            <Play size={36} fill="#0F0D18" color="#0F0D18" />
+          </div>
+        </div>
+
+        <div style={{ height: '6px', borderRadius: '3px', background: '#2A2536', overflow: 'hidden' }}>
+          <div style={{ width: '42%', height: '6px', background: '#F0761B' }} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -269,8 +332,28 @@ export default function TvView({
               </p>
 
               <div style={{ marginTop: '6px' }}>
-                <Link
-                  to="/play/sunderkand"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPlayingVideo({
+                      title:
+                        activeNav === 'yatra'
+                          ? currentLang === 'hi'
+                            ? 'चार धाम यात्रा'
+                            : 'Char Dham Yatra'
+                          : currentLang === 'hi'
+                          ? 'श्रीमद् भागवत कथा'
+                          : 'Shrimad Bhagwat Katha',
+                      subtitle:
+                        activeNav === 'yatra'
+                          ? currentLang === 'hi'
+                            ? '11 दिन · यमुनोत्री · गंगोत्री · केदारनाथ · बद्रीनाथ'
+                            : '11 days · Yamunotri · Gangotri · Kedarnath · Badrinath'
+                          : currentLang === 'hi'
+                          ? 'वृन्दावन से · 4K लाइव'
+                          : 'Live from Vrindavan · 4K Ultra HD',
+                    })
+                  }
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -278,10 +361,12 @@ export default function TvView({
                     height: '50px',
                     padding: '0 28px',
                     borderRadius: '14px',
+                    border: 'none',
                     background: '#F0761B',
                     color: '#0F0D18',
                     fontSize: '16px',
                     fontWeight: 800,
+                    cursor: 'pointer',
                   }}
                 >
                   <Play size={18} fill="currentColor" />
@@ -292,7 +377,7 @@ export default function TvView({
                     : currentLang === 'hi'
                     ? 'अभी चलाएं'
                     : 'Play Live'}
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -351,10 +436,14 @@ export default function TvView({
                       </div>
                     </div>
                   );
-                  return card.to ? (
-                    <Link key={card.id} to={card.to}>
+                  return card.playable ? (
+                    <div
+                      key={card.id}
+                      onClick={() => setPlayingVideo({ title: card.title, subtitle: card.subtitle })}
+                      style={{ cursor: 'pointer' }}
+                    >
                       {inner}
-                    </Link>
+                    </div>
                   ) : (
                     <div key={card.id}>{inner}</div>
                   );
