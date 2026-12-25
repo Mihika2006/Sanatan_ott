@@ -84,7 +84,7 @@ export default function Plans({ lang }) {
             cursor: 'pointer',
           }}
         >
-          {lang === 'hi' ? 'वार्षिक (2 माह मुफ्त)' : 'Yearly (Save 16%)'}
+          {lang === 'hi' ? 'वार्षिक (2 माह मुफ्त)' : 'Yearly'}
         </button>
       </div>
 

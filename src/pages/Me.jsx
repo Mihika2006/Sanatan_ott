@@ -11,7 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
-export default function Me({ activeProfile, lang, setLang, profiles }) {
+export default function Me({ activeProfile, lang, setLang, profiles = [] }) {
   const [aartiReminders, setAartiReminders] = useState(true);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ export default function Me({ activeProfile, lang, setLang, profiles }) {
             gap: '4px',
           }}
         >
-          <span style={{ fontSize: '22px', fontWeight: 800 }}>{profiles.length}</span>
+          <span style={{ fontSize: '22px', fontWeight: 800 }}>{profiles?.length || 3}</span>
           <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-secondary)' }}>
             {lang === 'hi' ? 'प्रोफ़ाइल' : 'Profiles'}
           </span>
